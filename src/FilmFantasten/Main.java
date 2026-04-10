@@ -1,25 +1,35 @@
 package FilmFantasten;
 
-import model.Customer;
-import model.Movie;
-import model.Rental;
+import database.DatabaseConnection;
+import repository.CustomerRepository;
+import repository.MovieRepository;
+import repository.RentalRepository;
+import service.RentalService;
+import ui.ConsoleUI;
 
-import java.time.LocalDate;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class Main {
     public static void main(String[] args) {
-        // Skapa en ny kund
-        Customer customer = new Customer("Anna Andersson", "19900101-1234", "anna@example.com", "070-1234567");
-        System.out.println("Skapad kund: " + customer);
+        // Hämta databasanslutningen
+        Connection connection = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
-        // Skapa en ny film
-        Movie movie = new Movie("Inception", "Christopher Nolan", 2010, "Sci-Fi", true);
-        System.out.println("Skapad film: " + movie);
+        // Skapa repositories
+        CustomerRepository customerRepo = new CustomerRepository(connection);
+        MovieRepository movieRepo = new MovieRepository(connection);
+        RentalRepository rentalRepo = new RentalRepository(connection);
 
-        // Skapa en uthyrning (använder bara test-id)
-        LocalDate rentalDate = LocalDate.now();
-        LocalDate dueDate = rentalDate.plusDays(7);
-        Rental rental = new Rental(1, 1, rentalDate, dueDate);
-        System.out.println("Skapad uthyrning: " + rental);
+        // Skapa service – ge den de repositories den behöver
+        RentalService rentalService = new RentalService(rentalRepo, movieRepo, customerRepo);
+
+        // Starta UI
+        ConsoleUI ui = new ConsoleUI(customerRepo, movieRepo, rentalRepo, rentalService);
+        ui.start();
     }
 }
