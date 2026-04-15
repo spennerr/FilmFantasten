@@ -1,84 +1,42 @@
 package model;
 
-public class Customer {
-    // 1. Attribut (privata)
-    private int id;
-    private String name;
-    private String personalNumber;
-    private String email;
-    private String phone;
+public class Customer extends Person {
+    private String personalNumber;   // unikt för kund
 
-    // 2. Tom konstruktor (behövs ibland)
+    // Tom konstruktor
     public Customer() {
+        super();   // anropar Person:s tomma konstruktor
     }
 
-    // 3. Konstruktor utan id (används när vi skapar en ny kund som inte finns i databasen än)
+    // Konstruktor utan id (ny kund)
     public Customer(String name, String personalNumber, String email, String phone) {
-        this.name = name;
+        super(name, email, phone);   // skickar name, email, phone till Person
         this.personalNumber = personalNumber;
-        this.email = email;
-        this.phone = phone;
     }
 
-    // 4. Konstruktor med id (används när vi läser en kund från databasen)
+    // Konstruktor med id (från databasen)
     public Customer(int id, String name, String personalNumber, String email, String phone) {
-        this.id = id;
-        this.name = name;
-        this.personalNumber = personalNumber;
-        this.email = email;
-        this.phone = phone;
-    }
-
-    // 5. Getters och setters
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getPersonalNumber() {
-        return personalNumber;
-    }
-
-    public void setPersonalNumber(String personalNumber) {
+        super(id, name, email, phone);   // skickar alla gemensamma fält till Person
         this.personalNumber = personalNumber;
     }
 
-    public String getEmail() {
-        return email;
+    // Getter och setter för personalNumber
+    public String getPersonalNumber() { return personalNumber; }
+    public void setPersonalNumber(String personalNumber) { this.personalNumber = personalNumber; }
+
+    // Implementera den abstrakta metoden från Person
+    @Override
+    public String getRole() {
+        return "Customer";
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    // 6. toString – för att enkelt skriva ut kundinformation
     @Override
     public String toString() {
-        return "Customer{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", personalNumber='" + personalNumber + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                '}';
+        return String.format("%-3d | %-20s | %-13s | %-25s | %-15s",
+                getId(),
+                getName(),
+                getPersonalNumber(),
+                getEmail(),
+                getPhone());
     }
 }

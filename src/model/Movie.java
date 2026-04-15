@@ -49,13 +49,12 @@ public class Movie {
 
     @Override
     public String toString() {
-        return "Movie{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", director='" + director + '\'' +
-                ", releaseYear=" + releaseYear +
-                ", genre='" + genre + '\'' +
-                ", available=" + (available ? "Ja" : "Nej") +
-                '}';
+        return String.format("%-3d | %-30s | %-20s | %-4d | %-12s | %-8s",
+                getId(),
+                getTitle(),
+                getDirector(),
+                getReleaseYear(),
+                getGenre(),
+                isAvailable() ? "Ja" : "Nej");
     }
 }

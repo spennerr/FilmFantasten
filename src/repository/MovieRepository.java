@@ -10,7 +10,6 @@ public class MovieRepository implements Repository<Movie> {
 
     private final Connection connection;
 
-    // Konstruktor – tar emot databasanslutning utifrån
     public MovieRepository(Connection connection) {
         this.connection = connection;
     }
@@ -25,7 +24,7 @@ public class MovieRepository implements Repository<Movie> {
                 rs.getString("director"),
                 rs.getInt("release_year"),
                 rs.getString("genre"),
-                rs.getBoolean("available")   // available är TINYINT(1) i MySQL, mapas till boolean
+                rs.getBoolean("available")
         );
     }
 
@@ -67,20 +66,18 @@ public class MovieRepository implements Repository<Movie> {
 
     @Override
     public Movie save(Movie movie) {
-        // Om filmen redan har id > 0, uppdatera istället för att skapa ny
         if (movie.getId() > 0) {
             update(movie);
             return movie;
         }
 
-        // INSERT – ny film
         String sql = "INSERT INTO movies (title, director, release_year, genre, available) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement stmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, movie.getTitle());
             stmt.setString(2, movie.getDirector());
             stmt.setInt(3, movie.getReleaseYear());
             stmt.setString(4, movie.getGenre());
-            stmt.setBoolean(5, movie.isAvailable());   // boolean → TINYINT
+            stmt.setBoolean(5, movie.isAvailable());
 
             int affectedRows = stmt.executeUpdate();
             if (affectedRows > 0) {

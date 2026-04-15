@@ -51,13 +51,13 @@ public class Rental {
 
     @Override
     public String toString() {
-        return "Rental{" +
-                "id=" + id +
-                ", movieId=" + movieId +
-                ", customerId=" + customerId +
-                ", rentalDate=" + rentalDate +
-                ", dueDate=" + dueDate +
-                ", returnedDate=" + (returnedDate == null ? "Inte återlämnad" : returnedDate) +
-                '}';
+        String returned = (getReturnedDate() == null ? "Inte än" : getReturnedDate().toString());
+        return String.format("%-3d | %-5d | %-5d | %-10s | %-10s | %-12s",
+                getId(),
+                getMovieId(),
+                getCustomerId(),
+                getRentalDate(),
+                getDueDate(),
+                returned);
     }
 }
