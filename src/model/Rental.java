@@ -2,24 +2,18 @@ package model;
 
 import java.time.LocalDate;
 
+/**
+ * Representerar en uthyrning (ett lån).
+ * Denna klass kopplar ihop en Film med en Kund och håller koll på datum.
+ * Det är hjärtat i vår affärslogik.
+ */
 public class Rental {
     private int id;
-    private int movieId;      // främmande nyckel till movie
-    private int customerId;   // främmande nyckel till customer
-    private LocalDate rentalDate;
-    private LocalDate dueDate;
-    private LocalDate returnedDate; // kan vara null om filmen inte är återlämnad
-
-    public Rental() {
-    }
-
-    public Rental(int movieId, int customerId, LocalDate rentalDate, LocalDate dueDate) {
-        this.movieId = movieId;
-        this.customerId = customerId;
-        this.rentalDate = rentalDate;
-        this.dueDate = dueDate;
-        this.returnedDate = null; // inte återlämnad än
-    }
+    private int movieId;    // Vilken film hyrs ut?
+    private int customerId; // Vem hyr filmen?
+    private LocalDate rentalDate; // När hyrdes den?
+    private LocalDate dueDate;    // När ska den lämnas tillbaka?
+    private LocalDate returnedDate; // När lämnades den faktiskt tillbaka? (null om ej återlämnad)
 
     public Rental(int id, int movieId, int customerId, LocalDate rentalDate, LocalDate dueDate, LocalDate returnedDate) {
         this.id = id;
@@ -30,7 +24,7 @@ public class Rental {
         this.returnedDate = returnedDate;
     }
 
-    // Getters och setters
+    // Getters och Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -51,13 +45,6 @@ public class Rental {
 
     @Override
     public String toString() {
-        String returned = (getReturnedDate() == null ? "Inte än" : getReturnedDate().toString());
-        return String.format("%-3d | %-5d | %-5d | %-10s | %-10s | %-12s",
-                getId(),
-                getMovieId(),
-                getCustomerId(),
-                getRentalDate(),
-                getDueDate(),
-                returned);
+        return String.format("Lån ID: %d | Film ID: %d | Kund ID: %d | Förfaller: %s", id, movieId, customerId, dueDate);
     }
 }

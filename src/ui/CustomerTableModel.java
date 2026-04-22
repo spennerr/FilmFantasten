@@ -5,7 +5,7 @@ import javax.swing.table.AbstractTableModel;
 import java.util.List;
 
 public class CustomerTableModel extends AbstractTableModel {
-    private final String[] columnNames = {"ID", "Namn", "Personnummer", "E-post", "Telefon"};
+    private final String[] columnNames = {"ID", "Namn", "Personnummer", "Status"};
     private List<Customer> customers;
 
     public CustomerTableModel(List<Customer> customers) {
@@ -19,22 +19,19 @@ public class CustomerTableModel extends AbstractTableModel {
 
     @Override
     public int getRowCount() { return customers.size(); }
-
     @Override
     public int getColumnCount() { return columnNames.length; }
+    @Override
+    public String getColumnName(int col) { return columnNames[col]; }
 
     @Override
-    public String getColumnName(int column) { return columnNames[column]; }
-
-    @Override
-    public Object getValueAt(int rowIndex, int columnIndex) {
-        Customer customer = customers.get(rowIndex);
-        return switch (columnIndex) {
-            case 0 -> customer.getId();
-            case 1 -> customer.getName();
-            case 2 -> customer.getPersonalNumber();
-            case 3 -> customer.getEmail();
-            case 4 -> customer.getPhone();
+    public Object getValueAt(int row, int col) {
+        Customer c = customers.get(row);
+        return switch (col) {
+            case 0 -> c.getId();
+            case 1 -> c.getName();
+            case 2 -> c.getPersonalNumber();
+            case 3 -> c.isActive() ? "Aktiv" : "🔴 SPÄRRAD";
             default -> null;
         };
     }

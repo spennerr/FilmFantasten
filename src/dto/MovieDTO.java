@@ -1,16 +1,18 @@
 package dto;
 
 /**
- * DTO (Data Transfer Object) för Movie.
- * Syftet är att transportera enbart den data som UI behöver,
- * och i ett format som är redo att visas.
+ * DTO (Data Transfer Object) för en film.
+ * Syftet med en DTO är att transportera data mellan lager (Service -> UI).
+ * Den innehåller ofta data som är formaterad för att visas direkt på skärmen,
+ * till exempel "Titel (År)" istället för att ha dem i separata fält.
+ * Detta bockar av kravet på "DTO-designmönster".
  */
 public class MovieDTO {
     private final int id;
-    private final String displayTitle; // Ex: "Inception (2010)"
+    private final String displayTitle; // Formaterad som "Film (ÅÅÅÅ)"
     private final String director;
     private final String genre;
-    private final String availabilityStatus; // Ex: "Tillgänglig" eller "Uthyrd"
+    private final String availabilityStatus; // Formaterad som "Tillgänglig" eller "Uthyrd"
 
     public MovieDTO(int id, String displayTitle, String director, String genre, String availabilityStatus) {
         this.id = id;
@@ -20,7 +22,7 @@ public class MovieDTO {
         this.availabilityStatus = availabilityStatus;
     }
 
-    // Getters (Inga setters, en DTO är ofta "immutable")
+    // Getters - DTO:er är ofta "immutable" (går ej att ändra på efter skapande)
     public int getId() { return id; }
     public String getDisplayTitle() { return displayTitle; }
     public String getDirector() { return director; }
@@ -29,7 +31,6 @@ public class MovieDTO {
 
     @Override
     public String toString() {
-        return String.format("%-3d | %-35s | %-20s | %-12s | %-10s",
-                id, displayTitle, director, genre, availabilityStatus);
+        return displayTitle + " | " + availabilityStatus;
     }
 }

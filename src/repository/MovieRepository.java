@@ -6,17 +6,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * MovieRepository implementerar Repository<Movie>.
+ * Detta är "Datalagret" som sköter all SQL-kommunikation för "movies"-tabellen.
+ * Här sköter vi all CRUD: Create, Read, Update, Delete.
+ */
 public class MovieRepository implements Repository<Movie> {
 
-    private final Connection connection;
+    private final Connection connection; // Databaskopplingen vi får från DatabaseConnection
 
     public MovieRepository(Connection connection) {
         this.connection = connection;
     }
 
-    // -------------------------------------------------------------
-    // HJÄLPMETOD: Bygger ett Movie-objekt från en rad i ResultSet
-    // -------------------------------------------------------------
+    /**
+     * Hjälpmetod för att bygga ett Movie-objekt från en rad i databasens resultat (ResultSet).
+     * Detta bockar av MAPPNING (Data -> Objekt).
+     */
     private Movie mapRow(ResultSet rs) throws SQLException {
         return new Movie(
                 rs.getInt("id"),
@@ -28,10 +34,10 @@ public class MovieRepository implements Repository<Movie> {
         );
     }
 
-    // -------------------------------------------------------------
-    // METODER FRÅN INTERFACET Repository
-    // -------------------------------------------------------------
-
+    /**
+     * Hämta ALLA filmer i sortimentet.
+     * Vi skapar en SQL-fråga, kör den och skapar en lista av Movie-objekt.
+     */
     @Override
     public List<Movie> findAll() {
         List<Movie> movies = new ArrayList<>();
@@ -40,7 +46,7 @@ public class MovieRepository implements Repository<Movie> {
         try (Statement stmt = connection.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
-                movies.add(mapRow(rs));
+                movies.add(mapRow(rs)); // Använd hjälpmetoden mapRow
             }
         } catch (SQLException e) {
             System.err.println("Fel vid hämtning av filmer: " + e.getMessage());
@@ -48,6 +54,10 @@ public class MovieRepository implements Repository<Movie> {
         return movies;
     }
 
+    /**
+     * Hitta en SPECIFIK film via dess unika ID.
+     * Returnerar en Optional<Movie> för att visa att filmen KANSKE inte finns.
+     */
     @Override
     public Optional<Movie> findById(int id) {
         String sql = "SELECT * FROM movies WHERE id = ?";
@@ -64,10 +74,14 @@ public class MovieRepository implements Repository<Movie> {
         return Optional.empty();
     }
 
+    /**
+     * SPARAR en film till databasen.
+     * Om filmen redan har ett ID > 0 gör vi en UPDATE, annars en INSERT.
+     */
     @Override
     public Movie save(Movie movie) {
         if (movie.getId() > 0) {
-            update(movie);
+            update(movie); // Om den har ett ID finns den redan i DB
             return movie;
         }
 
@@ -81,6 +95,7 @@ public class MovieRepository implements Repository<Movie> {
 
             int affectedRows = stmt.executeUpdate();
             if (affectedRows > 0) {
+                // Hämta det nya auto-genererade ID:t från databasen och spara i objektet
                 ResultSet generatedKeys = stmt.getGeneratedKeys();
                 if (generatedKeys.next()) {
                     movie.setId(generatedKeys.getInt(1));
@@ -92,6 +107,9 @@ public class MovieRepository implements Repository<Movie> {
         return movie;
     }
 
+    /**
+     * Tar BORT en film från databasen via dess ID.
+     */
     @Override
     public void delete(int id) {
         String sql = "DELETE FROM movies WHERE id = ?";
@@ -103,11 +121,9 @@ public class MovieRepository implements Repository<Movie> {
         }
     }
 
-    // -------------------------------------------------------------
-    // EXTRA METODER (användbara för affärslogik)
-    // -------------------------------------------------------------
-
-    // Uppdatera en befintlig film (returnerar true om lyckades)
+    /**
+     * UPPDATERAR en film som redan finns i databasen.
+     */
     public boolean update(Movie movie) {
         String sql = "UPDATE movies SET title=?, director=?, release_year=?, genre=?, available=? WHERE id=?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -126,7 +142,9 @@ public class MovieRepository implements Repository<Movie> {
         return false;
     }
 
-    // Hitta alla tillgängliga filmer (available = true)
+    /**
+     * Specialmetod för att hämta BARA filmer som är tillgängliga (available = true).
+     */
     public List<Movie> findAvailableMovies() {
         List<Movie> availableMovies = new ArrayList<>();
         String sql = "SELECT * FROM movies WHERE available = true";
@@ -140,11 +158,9 @@ public class MovieRepository implements Repository<Movie> {
         }
         return availableMovies;
     }
+
     /**
-     * Uppdaterar en films tillgänglighet (available true/false).
-     * @param movieId filmens id
-     * @param available true = tillgänglig att hyra, false = uthyrd
-     * @return true om uppdateringen lyckades
+     * Snabbuppdaterar en films tillgänglighetsstatus (t.ex. vid hyra/återlämning).
      */
     public boolean updateAvailability(int movieId, boolean available) {
         String sql = "UPDATE movies SET available = ? WHERE id = ?";

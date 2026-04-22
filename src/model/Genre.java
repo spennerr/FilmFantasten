@@ -1,7 +1,8 @@
 package model;
 
 /**
- * Genre representerar en filmkategori.
+ * Representerar en filmgenre (t.ex. "Action", "Komedi").
+ * Denna klass är enkel och innehåller bara ID och namn.
  */
 public class Genre {
     private int id;
@@ -14,14 +15,17 @@ public class Genre {
         this.name = name;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    /**
+     * Överskriver toString för att presentera genren snyggt i t.ex. en JComboBox.
+     */
     @Override
     public String toString() {
-        return name; // Viktigt för JComboBox (dropdown) i Swing
+        return name;
     }
 }
