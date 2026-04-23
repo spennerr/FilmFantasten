@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-
 public class MainFrame extends JFrame {
     private final CustomerRepository customerRepo;
     private final MovieRepository movieRepo;
@@ -55,7 +54,7 @@ public class MainFrame extends JFrame {
         this.loggedInCustomer = customer;
         this.isAdmin = isAdmin;
 
-        setTitle("FilmFantasten Premium");
+        setTitle("FilmFantasten");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1200, 850);
         setLocationRelativeTo(null);
@@ -72,13 +71,13 @@ public class MainFrame extends JFrame {
         if (isAdmin) setupAdminTabs(tabs);
         else setupCustomerTabs(tabs);
 
-
+        // Header Panel
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(THEME_DARK);
         headerPanel.setPreferredSize(new Dimension(0, 70));
         headerPanel.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
 
-        JLabel logoLabel = new JLabel("FILMFANTASTEN PREMIUM");
+        JLabel logoLabel = new JLabel("FILMFANTASTEN");
         logoLabel.setForeground(THEME_ACCENT);
         logoLabel.setFont(new Font("Segoe UI", Font.BOLD, 28));
         
@@ -181,9 +180,15 @@ public class MainFrame extends JFrame {
             }
             int row = table.getSelectedRow();
             if (row != -1) {
-                rentalService.rentMovie(loggedInCustomer.getId(), (int) movieTableModel.getValueAt(row, 0));
-                movieTableModel.setMovies(movieService.getAvailableMoviesAsDTO());
-                JOptionPane.showMessageDialog(this, "Ha en fantastisk filmkväll!", "Lyckat!", JOptionPane.INFORMATION_MESSAGE);
+                int movieId = (int) movieTableModel.getValueAt(row, 0);
+                rentalService.rentMovie(loggedInCustomer.getId(), movieId);
+                
+                // HÄR ÄR FIXEN: Vi anropar refreshMyRentals för att uppdatera båda flikarna direkt!
+                refreshMyRentals();
+                
+                JOptionPane.showMessageDialog(this, "Filmen är nu tillagd i dina hyrda filmer!", "Lyckat!", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Vänligen markera en film du vill hyra.");
             }
         });
 
@@ -201,7 +206,6 @@ public class MainFrame extends JFrame {
         table.setSelectionBackground(new Color(230, 242, 255));
         table.setSelectionForeground(Color.BLACK);
         
-        // Snygga till tabellens header
         JTableHeader header = table.getTableHeader();
         header.setFont(new Font("Segoe UI", Font.BOLD, 14));
         header.setBackground(THEME_DARK);
@@ -220,8 +224,22 @@ public class MainFrame extends JFrame {
         myRentalsModel = new RentalTableModel(rentalService.getActiveRentalsForCustomer(loggedInCustomer.getId()), movieRepo);
         JTable table = createStyledTable(myRentalsModel);
         
-        JPanel actions = new JPanel(new GridLayout(1, 2, 20, 0));
-        actions.setOpaque(false);
+        // Överst: Rubrik och en snabbknapp för uppdatering
+        JPanel topActionPanel = new JPanel(new BorderLayout());
+        topActionPanel.setOpaque(false);
+        JLabel titleLabel = new JLabel("🍿 DINA AKTIVA FILMER");
+        titleLabel.setFont(HEADER_FONT);
+        titleLabel.setForeground(Color.BLACK);
+        
+        JButton quickRefreshBtn = createStyledButton("🔄 Uppdatera lista", Color.WHITE, Color.BLACK);
+        quickRefreshBtn.addActionListener(e -> refreshMyRentals());
+        
+        topActionPanel.add(titleLabel, BorderLayout.WEST);
+        topActionPanel.add(quickRefreshBtn, BorderLayout.EAST);
+
+        // Nederst: Hanteringsknappar
+        JPanel bottomBtnPanel = new JPanel(new GridLayout(1, 2, 20, 0));
+        bottomBtnPanel.setOpaque(false);
         JButton retBtn = createStyledButton("Lämna tillbaka", new Color(200, 200, 200), Color.BLACK);
         JButton extBtn = createStyledButton("Förläng hyra (+7 dagar)", Color.WHITE, Color.BLACK);
 
@@ -241,19 +259,21 @@ public class MainFrame extends JFrame {
             }
         });
 
-        actions.add(extBtn); actions.add(retBtn);
-        JLabel titleLabel = new JLabel("🍿 DINA AKTIVA FILMER");
-        titleLabel.setFont(HEADER_FONT);
-        titleLabel.setForeground(Color.BLACK);
-        panel.add(titleLabel, BorderLayout.NORTH);
+        bottomBtnPanel.add(extBtn); bottomBtnPanel.add(retBtn);
+        
+        panel.add(topActionPanel, BorderLayout.NORTH);
         panel.add(new JScrollPane(table), BorderLayout.CENTER);
-        panel.add(actions, BorderLayout.SOUTH);
+        panel.add(bottomBtnPanel, BorderLayout.SOUTH);
         return panel;
     }
 
     private void refreshMyRentals() {
-        myRentalsModel.setRentals(rentalService.getActiveRentalsForCustomer(loggedInCustomer.getId()));
-        movieTableModel.setMovies(movieService.getAvailableMoviesAsDTO());
+        if (myRentalsModel != null) {
+            myRentalsModel.setRentals(rentalService.getActiveRentalsForCustomer(loggedInCustomer.getId()));
+        }
+        if (movieTableModel != null) {
+            movieTableModel.setMovies(movieService.getAvailableMoviesAsDTO());
+        }
     }
 
     private JPanel createProfilePanel() {
@@ -360,7 +380,7 @@ public class MainFrame extends JFrame {
         metadataService.getAllDirectors().forEach(model::addElement);
         JList<Director> list = new JList<>(model);
         list.setFont(MAIN_FONT);
-        list.setForeground(Color.BLACK); // Tvinga svart text i listan
+        list.setForeground(Color.BLACK);
 
         JButton add = createStyledButton("Registrera ny regissör", Color.WHITE, Color.BLACK);
         add.addActionListener(e -> {

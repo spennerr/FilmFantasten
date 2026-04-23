@@ -28,6 +28,6 @@ public class Director extends Person {
 
     @Override
     public String toString() {
-        return getName(); // Vi vill bara se namnet i t.ex. en JComboBox
+        return getName();
     }
 }

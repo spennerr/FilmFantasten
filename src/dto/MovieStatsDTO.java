@@ -2,7 +2,7 @@ package dto;
 
 public class MovieStatsDTO {
     private final String title;
-    private final long rentalCount; // Hur många gånger den hyrts
+    private final long rentalCount;
 
     public MovieStatsDTO(String title, long rentalCount) {
         this.title = title;

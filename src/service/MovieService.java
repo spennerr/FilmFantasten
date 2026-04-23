@@ -23,7 +23,7 @@ public class MovieService {
 
     public List<MovieDTO> getAllMoviesAsDTO() {
         return movieRepository.findAll().stream()
-                .map(this::mapToDTO) // Metodreferens (kortform av lambda: movie -> mapToDTO(movie))
+                .map(this::mapToDTO) 
                 .collect(Collectors.toList());
     }
 
