@@ -15,7 +15,7 @@ public class RentalService {
 
     private static final int MAX_ACTIVE_RENTALS = 3;
     private static final int RENTAL_PERIOD_DAYS = 7;
-    private static final int EXTENSION_DAYS = 7; // Förläng med en vecka
+    private static final int EXTENSION_DAYS = 7;
 
     private final RentalRepository rentalRepository;
     private final MovieRepository movieRepository;
@@ -69,9 +69,7 @@ public class RentalService {
         return RentalResult.success("Filmen återlämnad!", null);
     }
 
-    /**
-     * NY METOD: Förläng ett lån (Krav: Som låntagare vill jag kunna förlänga mina lån)
-     */
+
     public RentalResult extendRental(int rentalId) {
         Optional<Rental> rentalOpt = rentalRepository.findById(rentalId);
         if (rentalOpt.isEmpty()) return RentalResult.failure("Uthyrning hittades inte.");
@@ -79,7 +77,6 @@ public class RentalService {
         Rental rental = rentalOpt.get();
         if (rental.getReturnedDate() != null) return RentalResult.failure("Filmen är redan återlämnad.");
 
-        // Förläng due_date
         LocalDate newDueDate = rental.getDueDate().plusDays(EXTENSION_DAYS);
         rental.setDueDate(newDueDate);
         

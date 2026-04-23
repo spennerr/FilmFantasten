@@ -19,10 +19,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-/**
- * Huvudfönstret för FilmFantasten Premium.
- * Fixat: Textkontrast i tabeller och kontroller.
- */
+
 public class MainFrame extends JFrame {
     private final CustomerRepository customerRepo;
     private final MovieRepository movieRepo;
@@ -38,7 +35,7 @@ public class MainFrame extends JFrame {
     private RentalTableModel myRentalsModel;
     private CustomerTableModel customerTableModel;
 
-    // --- DESIGNKONSTANTER ---
+
     private final Color THEME_DARK = new Color(33, 33, 33);
     private final Color THEME_ACCENT = new Color(229, 9, 20); 
     private final Color THEME_LIGHT = new Color(245, 245, 245);
@@ -75,7 +72,7 @@ public class MainFrame extends JFrame {
         if (isAdmin) setupAdminTabs(tabs);
         else setupCustomerTabs(tabs);
 
-        // Header Panel
+
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(THEME_DARK);
         headerPanel.setPreferredSize(new Dimension(0, 70));
@@ -116,7 +113,7 @@ public class MainFrame extends JFrame {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
         btn.setBackground(bg);
-        btn.setForeground(fg); // Textfärg (Svart)
+        btn.setForeground(fg);
         btn.setFocusPainted(false);
         btn.setBorder(BorderFactory.createCompoundBorder(
             new LineBorder(Color.DARK_GRAY, 1),
@@ -137,11 +134,11 @@ public class MainFrame extends JFrame {
 
         JTextField searchField = new JTextField(18);
         searchField.setFont(MAIN_FONT);
-        searchField.setForeground(Color.BLACK); // Tvinga svart text i sökfältet
+        searchField.setForeground(Color.BLACK);
 
         JComboBox<String> genreFilter = new JComboBox<>();
         genreFilter.setFont(MAIN_FONT);
-        genreFilter.setForeground(Color.BLACK); // Tvinga svart text i dropdown
+        genreFilter.setForeground(Color.BLACK);
         genreFilter.addItem("Alla Kategorier");
         metadataService.getAllGenres().forEach(g -> genreFilter.addItem(g.getName()));
 
@@ -199,7 +196,7 @@ public class MainFrame extends JFrame {
     private JTable createStyledTable(TableModel model) {
         JTable table = new JTable(model);
         table.setFont(MAIN_FONT);
-        table.setForeground(Color.BLACK); // HÄR ÄR FIXEN: Tvinga svart text i alla tabellceller!
+        table.setForeground(Color.BLACK);
         table.setRowHeight(35);
         table.setSelectionBackground(new Color(230, 242, 255));
         table.setSelectionForeground(Color.BLACK);
@@ -247,7 +244,7 @@ public class MainFrame extends JFrame {
         actions.add(extBtn); actions.add(retBtn);
         JLabel titleLabel = new JLabel("🍿 DINA AKTIVA FILMER");
         titleLabel.setFont(HEADER_FONT);
-        titleLabel.setForeground(Color.BLACK); // Svart rubrik
+        titleLabel.setForeground(Color.BLACK);
         panel.add(titleLabel, BorderLayout.NORTH);
         panel.add(new JScrollPane(table), BorderLayout.CENTER);
         panel.add(actions, BorderLayout.SOUTH);

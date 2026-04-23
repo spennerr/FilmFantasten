@@ -12,10 +12,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.awt.Color;
 
-/**
- * Huvudklass som startar FilmFantasten Premium.
- * Fixat: Tvingar ett enhetligt tema för att undvika kontrastproblem.
- */
 public class Main {
     public static void main(String[] args) {
         Connection connection;
@@ -38,7 +34,7 @@ public class Main {
         MetadataService metadataService = new MetadataService(directorRepo, genreRepo);
 
         SwingUtilities.invokeLater(() -> {
-            // HÄR ÄR FIXEN: Vi tvingar svart text på alla komponenter globalt!
+
             UIManager.put("Label.foreground", Color.BLACK);
             UIManager.put("TextField.foreground", Color.BLACK);
             UIManager.put("TextArea.foreground", Color.BLACK);
@@ -47,8 +43,7 @@ public class Main {
             UIManager.put("List.foreground", Color.BLACK);
             UIManager.put("Button.foreground", Color.BLACK);
             UIManager.put("CheckBox.foreground", Color.BLACK);
-            
-            // Vi använder CrossPlatformLookAndFeel för att det ska se likadant ut överallt
+
             try {
                 UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
             } catch (Exception ignored) {}

@@ -7,10 +7,7 @@ import repository.GenreRepository;
 
 import java.util.List;
 
-/**
- * MetadataService hanterar nu permanent lagring av regissörer och genrer
- * via sina respektive repositories.
- */
+
 public class MetadataService {
     private final DirectorRepository directorRepo;
     private final GenreRepository genreRepo;

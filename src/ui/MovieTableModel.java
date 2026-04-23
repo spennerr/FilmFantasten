@@ -4,10 +4,7 @@ import dto.MovieDTO;
 import javax.swing.table.AbstractTableModel;
 import java.util.List;
 
-/**
- * En specialiserad bordsmodell för att visa MovieDTO i en JTable.
- * Detta är "best practice" i Swing för att hålla isär data och vy.
- */
+
 public class MovieTableModel extends AbstractTableModel {
     private final String[] columnNames = {"ID", "Titel (År)", "Regissör", "Genre", "Status"};
     private List<MovieDTO> movies;
@@ -18,7 +15,7 @@ public class MovieTableModel extends AbstractTableModel {
 
     public void setMovies(List<MovieDTO> movies) {
         this.movies = movies;
-        fireTableDataChanged(); // Säger till tabellen att rita om sig
+        fireTableDataChanged();
     }
 
     @Override

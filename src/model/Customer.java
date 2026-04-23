@@ -1,11 +1,9 @@
 package model;
 
-/**
- * Customer representerar en kund och håller koll på om kontot är aktivt eller spärrat.
- */
+
 public class Customer extends Person {
     private String personalNumber;
-    private boolean active = true; // true = aktivt konto, false = spärrat
+    private boolean active = true;
 
     public Customer() {
         super();

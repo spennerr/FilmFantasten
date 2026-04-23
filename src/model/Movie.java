@@ -1,20 +1,16 @@
 package model;
 
-/**
- * Representerar en Film i vårt system.
- * Detta är en "Entity" eller "Modell" som speglar en rad i vår databastabell "movies".
- */
+
 public class Movie {
     private int id;
     private String title;
-    private String director; // Sparas som text (namn)
+    private String director;
     private int releaseYear;
-    private String genre;    // Sparas som text (namn)
-    private boolean available; // Status om filmen kan hyras ut eller inte
+    private String genre;
+    private boolean available;
 
     public Movie() {}
 
-    // För nya filmer (databasen sätter ID)
     public Movie(String title, String director, int releaseYear, String genre, boolean available) {
         this.title = title;
         this.director = director;
@@ -23,7 +19,6 @@ public class Movie {
         this.available = available;
     }
 
-    // För befintliga filmer från databasen
     public Movie(int id, String title, String director, int releaseYear, String genre, boolean available) {
         this.id = id;
         this.title = title;
@@ -33,7 +28,6 @@ public class Movie {
         this.available = available;
     }
 
-    // Getters och Setters - Standard för inkapsling
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 

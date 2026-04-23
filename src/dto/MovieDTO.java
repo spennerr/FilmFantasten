@@ -1,12 +1,6 @@
 package dto;
 
-/**
- * DTO (Data Transfer Object) för en film.
- * Syftet med en DTO är att transportera data mellan lager (Service -> UI).
- * Den innehåller ofta data som är formaterad för att visas direkt på skärmen,
- * till exempel "Titel (År)" istället för att ha dem i separata fält.
- * Detta bockar av kravet på "DTO-designmönster".
- */
+
 public class MovieDTO {
     private final int id;
     private final String displayTitle; // Formaterad som "Film (ÅÅÅÅ)"

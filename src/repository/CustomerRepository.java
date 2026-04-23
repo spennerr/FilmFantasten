@@ -20,7 +20,7 @@ public class CustomerRepository implements Repository<Customer> {
                 rs.getString("personal_number"),
                 rs.getString("email"),
                 rs.getString("phone"),
-                rs.getBoolean("is_active") // Läser status från DB
+                rs.getBoolean("is_active")
         );
     }
 

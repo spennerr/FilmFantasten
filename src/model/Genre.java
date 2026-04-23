@@ -1,9 +1,5 @@
 package model;
 
-/**
- * Representerar en filmgenre (t.ex. "Action", "Komedi").
- * Denna klass är enkel och innehåller bara ID och namn.
- */
 public class Genre {
     private int id;
     private String name;
@@ -21,9 +17,6 @@ public class Genre {
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
-    /**
-     * Överskriver toString för att presentera genren snyggt i t.ex. en JComboBox.
-     */
     @Override
     public String toString() {
         return name;
